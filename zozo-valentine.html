@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zozo 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+  }
+
+  .card {
+    width: 90%;
+    max-width: 360px;
+    background: white;
+    padding: 28px 22px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: pop 0.8s ease;
+    z-index: 2;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    color: #ff4d6d;
+    font-size: 2em;
+  }
+
+  p {
+    color: #555;
+    font-size: 1.05em;
+    line-height: 1.5em;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 14px 30px;
+    font-size: 1.05em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #ff4d6d;
+    color: white;
+    transition: transform 0.3s;
+  }
+
+  .buttons {
+    margin-top: 25px;
+    position: relative;
+    height: 80px;
+  }
+
+  #no {
+    background: #eee;
+    color: #555;
+    position: absolute;
+    left: 140px;
+    top: 0;
+  }
+
+  /* 🌸 Bouquet animation */
+  .bouquet {
+    position: fixed;
+    bottom: -40px;
+    font-size: 34px;
+    animation: floatBouquet linear infinite;
+    z-index: 1;
+  }
+
+  @keyframes floatBouquet {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card"></div>
+
+<script>
+  const card = document.getElementById("card");
+  const music = document.getElementById("music");
+
+  let page = 0;
+  let yesScale = 1;
+  let noIndex = 0;
+
+  const noTexts = [
+    "Zozo pls 🥺",
+    "Think again 😭",
+    "That hurt a lil 💔",
+    "Okay drama 😤",
+    "You’re enjoying this huh 😌"
+  ];
+
+  const pages = [
+    `
+      <h1>Hey Zozo 💕</h1>
+      <p>
+        I wanted to do something a little special for you 🌸
+      </p>
+      <p>
+        Something soft, cute, and very us 💐
+      </p>
+      <button onclick="nextPage()">Next 💖</button>
+    `,
+    `
+      <h1>Just a small thought 💭</h1>
+      <p>
+        You have this way of making my days lighter 🌷
+      </p>
+      <p>
+        Even the boring ones feel warmer with you 💕
+      </p>
+      <button onclick="nextPage()">Keep going 🌸</button>
+    `,
+    `
+      <h1>Another tiny thing 🌸</h1>
+      <p>
+        Your smile? Dangerous 😌💘<br>
+        Your laugh? Illegal honestly.
+      </p>
+      <p>
+        And you being you is my favorite part 💐
+      </p>
+      <button onclick="nextPage()">Okay okay 👀</button>
+    `,
+    `
+      <h1>So Zozo… 💌</h1>
+      <p>
+        I was thinking about Valentine’s Day 💖
+      </p>
+      <p>
+        And I couldn’t imagine spending it with anyone else 🌷
+      </p>
+
+      <h1>Will you be my Valentine? 💕</h1>
+
+      <div class="buttons">
+        <button id="yes">YES 😍</button>
+        <button id="no">No 😒</button>
+      </div>
+    `
+  ];
+
+  function renderPage() {
+    card.innerHTML = pages[page];
+
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    if (yesBtn && noBtn) {
+      noBtn.addEventListener("click", () => {
+        noBtn.innerText = noTexts[noIndex % noTexts.length];
+        noIndex++;
+
+        yesScale += 0.15;
+        yesBtn.style.transform = `scale(${yesScale})`;
+      });
+
+      noBtn.addEventListener("mouseover", () => {
+        noBtn.style.left = Math.random() * 200 + "px";
+        noBtn.style.top = Math.random() * 40 + "px";
+      });
+
+      yesBtn.addEventListener("click", yesClicked);
+    }
+  }
+
+  function nextPage() {
+    page++;
+    renderPage();
+  }
+
+  function yesClicked() {
+    music.play();
+
+    card.innerHTML = `
+      <h1>YAYYYY ZOZO 😍💖</h1>
+      <p>
+        You have no idea how happy this made me 🥹🌸
+      </p>
+      <p>
+        I can’t wait to be your Valentine 💐<br>
+        Get ready for love, laughs, and so many smiles 💕
+      </p>
+      <h2>💐🌸💖💐🌸</h2>
+    `;
+
+    startBouquets();
+  }
+
+  function startBouquets() {
+    setInterval(() => {
+      createBouquet();
+      createBouquet(); // two at a time for a bouquet shower
+    }, 400);
+  }
+
+  function createBouquet() {
+    const bouquet = document.createElement("div");
+    bouquet.className = "bouquet";
+    bouquet.innerHTML = "💐";
+    bouquet.style.left = Math.random() * 100 + "vw";
+    bouquet.style.animationDuration = Math.random() * 2 + 4 + "s";
+    document.body.appendChild(bouquet);
+
+    setTimeout(() => bouquet.remove(), 6000);
+  }
+
+  renderPage();
+</script>
+
+</body>
+</html>
